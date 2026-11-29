@@ -13,6 +13,38 @@ const REPULSION_PEAK_DIST = 60.0
 const DIGIT_ESCAPE_POWER = 180.0  # 反発力を大幅に強化（逃げ足を速く）
 const FATE_CHANGE_COUNT = 25  
 const RELEASE_DIST = 250.0
+
+# ============================================================
+# 発光演出（タイマーに触れた時の反応）
+# ============================================================
+@export_group("Glow")
+## 触れている間の「数字そのものの発光量」。上げるほど白く光る
+@export_range(0.0, 2.0, 0.05) var hover_emit: float = 0.25
+## 触れている間の泡の濃さ
+@export_range(0.0, 5.0, 0.1) var hover_bubble: float = 0.8
+## 触れている間の「外側ににじむ光」の強さ
+@export_range(0.0, 2.0, 0.05) var hover_halo: float = 0.45
+## 泡の流れる速さ（触れている間 / 普段）
+@export_range(0.0, 10.0, 0.05) var hover_speed: float = 0.9
+@export_range(0.0, 10.0, 0.05) var idle_speed: float = 0.2
+## 触れた瞬間の閃光（強さ / 消えるまでの秒数）
+@export_range(0.0, 3.0, 0.05) var flash_peak: float = 0.7
+@export_range(0.05, 1.5, 0.05) var flash_time: float = 0.35
+## 光が立ち上がる秒数（短いほど「ハッ」と反応する）
+@export_range(0.03, 1.0, 0.01) var rise_time: float = 0.18
+## 光が消えていく秒数（長いほど余韻が残る）
+@export_range(0.5, 2.0, 0.05) var fall_time: float = 0.7
+## 数字ごとの反応の遅れ（左から右へ光が走る。0なら全員同時）
+@export_range(0.0, 0.08, 0.005) var stagger: float = 0.02
+## 光の色 / にじむ範囲（テクスチャのピクセル単位）
+@export var emit_color: Color = Color(0.449, 1.0, 0.863, 1.0)
+@export_range(1.0, 120.0, 1.0) var halo_radius: float = 40.0
+
+var glow_mats: Array[ShaderMaterial] = []
+var glow_tween: Tween
+var glow_phase: float = 0.8   # 泡の流れる位置（_process で積算する）
+var glow_speed: float = 0.8   # 泡の流れる速さ（Tween で変化させる）
+
 # --- 状態管理 ---
 var target_char_id = "Kokorone"
 var is_captured = false    
@@ -32,6 +64,13 @@ var current_visual_center: Vector2 = Vector2.ZERO
 # HBoxContainerだと自動整列が動いてしまうため、
 # 自由な移動をさせるなら Node2D または Control（整列なし）を推奨します
 @onready var container = $CanvasGroup # シェーダーがかかっているのはココ！
+@onready var display_node: Node2D = get_parent().get_parent().get_node_or_null("TimerDisplay")
+
+func _get_mouse_local() -> Vector2:
+	if display_node:
+		return display_node.get_local_mouse_position()
+	return get_local_mouse_position()
+
 @onready var digits = [
 	$CanvasGroup/Year10, $CanvasGroup/Year1,
 	$CanvasGroup/Month10, $CanvasGroup/Month1,
@@ -105,8 +144,8 @@ func setup_collision_shape():
 
 # プロキシの形を更新するための関数を追加
 func sync_to_proxy(new_size: Vector2, new_center: Vector2):
-	# character_display.gd を経由して、外側の TimerProxy のサイズも変える
-	var parent_display = get_parent()
+	# TimerLabel → TimerViewport → CharacterDisplay を辿る
+	var parent_display = get_parent().get_parent()
 	if parent_display and "timer_proxy" in parent_display:
 		var proxy = parent_display.timer_proxy
 		if proxy:
@@ -119,13 +158,48 @@ func sync_to_proxy(new_size: Vector2, new_center: Vector2):
 # シェーダー制御用のTween
 var tween_shader: Tween
 
+# スプライトごとに ShaderMaterial を複製する。
+# シーン上では17枚のスプライト（と全キャラ）が1つのマテリアルを共有しているため、
+# そのままだと数字ごとの時間差も、キャラごとの独立した発光もできない。
+func setup_glow_materials() -> void:
+	glow_mats.clear()
+	for child in container.get_children():
+		var sp := child as Sprite2D
+		if sp == null or not (sp.material is ShaderMaterial):
+			continue
+		var m := sp.material.duplicate() as ShaderMaterial
+		sp.material = m
+		glow_mats.append(m)
+	reset_glow_params()
+
+# 光っていない状態に戻す（シーンに保存されている値に関係なく、必ずここから始める）
+func reset_glow_params() -> void:
+	glow_speed = idle_speed
+	for m in glow_mats:
+		m.set_shader_parameter("effect_strength", 0.0)
+		m.set_shader_parameter("emit", 0.0)
+		m.set_shader_parameter("halo", 0.0)
+		m.set_shader_parameter("flash", 0.0)
+
 func _ready():
-	# 初期化：不透明度固定、サイズを少し小さく設定（コードでやる場合）
-	modulate.a = 1.0 
+	setup_glow_materials()  # ← 追加
+	modulate.a = 1.0
 	container.scale = Vector2(0.4, 0.4) # 40%のサイズに
 	
 	# 念のため、1フレーム待ってから計算するとテクスチャの読み込み漏れを防げます
 	await get_tree().process_frame 
+	
+	var all_nodes = [
+		$CanvasGroup/Year10, $CanvasGroup/Year1, $CanvasGroup/Colon1,
+		$CanvasGroup/Month10, $CanvasGroup/Month1, $CanvasGroup/Colon2,
+		$CanvasGroup/Day10, $CanvasGroup/Day1, $CanvasGroup/Colon3,
+		$CanvasGroup/Hour10, $CanvasGroup/Hour1, $CanvasGroup/Colon4,
+		$CanvasGroup/Min10, $CanvasGroup/Min1, $CanvasGroup/Colon5,
+		$CanvasGroup/Sec10, $CanvasGroup/Sec1
+		]
+	for i in all_nodes.size():
+		all_nodes[i].position = Vector2((i - 8) * 160.0, 0.0) # Colon3(8番目)がちょうど (0, 0) になる
+	
 	setup_collision_shape()
 	
 	for d in digits:
@@ -135,15 +209,20 @@ func _ready():
 	update_display_by_state()
 
 func _process(delta):
+	# 泡の位置を毎フレーム積算する（速度をTweenで変えても絵が飛ばない）
+	glow_phase += delta * glow_speed
+	for m in glow_mats:
+		m.set_shader_parameter("phase", glow_phase)
+	
 	# IDがない、もしくはデータがない場合は処理しない
 	if target_char_id == "" or not Global.death_data.has(target_char_id):
 		return
 		
 	# --- 1.追従解除のチェック ---
 	if is_captured and not is_changing:
-		# ★修正: 判定の中心からの距離を測るように変更
-		var global_mouse = get_global_mouse_position()
-		var visual_global_pos = to_global(container.position + current_visual_center)
+		var ref_node: Node2D = display_node if display_node else self
+		var global_mouse = ref_node.get_global_mouse_position()
+		var visual_global_pos = ref_node.to_global(container.position + current_visual_center)
 		
 		if global_mouse.distance_to(visual_global_pos) > RELEASE_DIST:
 			is_captured = false
@@ -246,7 +325,7 @@ func update_display_by_state():
 		
 # --- マウスから逃げる（座標計算の修正） ---
 func handle_repulsion():
-	var mouse_pos = get_local_mouse_position() - container.position
+	var mouse_pos = _get_mouse_local() - container.position
 	
 	for d in digits:
 		var origin = base_positions[d]
@@ -262,7 +341,7 @@ func handle_repulsion():
 
 # --- マウス追従（キャプチャ状態） ---
 func follow_mouse(delta: float):
-	var target_pos = get_local_mouse_position()
+	var target_pos = _get_mouse_local()
 	# containerをゆっくりマウス位置へ
 	container.position = container.position.lerp(target_pos, 25.0 * delta)
 	
@@ -355,27 +434,48 @@ func handle_proxy_click():
 # --- 追加：波紋演出の関数 ---
 # 吸い付き開始時の処理（_on_area_2d_mouse_entered内などから呼ぶ）
 # マウスが触れた時の演出開始
-func start_glow_effect():
-	for d in digits:
-		# 各数字からマテリアルを取得
-		var mat = d.material as ShaderMaterial
-		if not mat: continue # マテリアルが設定されていない場合はスルー
-		
-		# Tweenで個別にアニメーション（並列処理）
-		var tween = create_tween().set_parallel(true)
-		# 強度を上げる（泡をくっきりさせる）
-		tween.tween_property(mat, "shader_parameter/effect_strength", 0.8, 0.4).set_trans(Tween.TRANS_CUBIC)
-		# 泡のスピードを少し速くして「反応してる感」を出す
-		tween.tween_property(mat, "shader_parameter/speed", 0.6, 0.4)
-		tween.tween_property(d, "modulate", Color(0.8, 0.9, 1.0), 0.4) # 少し青白くする
-# 吸い付き終了時の処理
-func stop_glow_effect():
-	for d in digits:
-		var mat = d.material as ShaderMaterial
-		if not mat: continue
-		
-		var tween = create_tween().set_parallel(true)
-		# 強度を0に戻して泡を消す
-		tween.tween_property(mat, "shader_parameter/effect_strength", 0.0, 0.6).set_trans(Tween.TRANS_SINE)
-		# スピードも元に戻す
-		tween.tween_property(mat, "shader_parameter/speed", 0.2, 0.6)
+# マウスが触れた時の演出開始
+func start_glow_effect() -> void:
+	if glow_mats.is_empty():
+		return  # Tween に動かす対象が無いとエラーになるので、先に抜ける
+	if glow_tween:
+		glow_tween.kill()  # 前のTweenが残っていると同じ値を取り合ってチラつく
+	glow_tween = create_tween().set_parallel(true)
+
+	# 泡の流れを加速
+	glow_tween.tween_property(self, "glow_speed", hover_speed, rise_time * 2.0)
+
+	for i in glow_mats.size():
+		var m := glow_mats[i]
+		var delay := i * stagger  # 左の数字から順に反応する
+		m.set_shader_parameter("emit_color", emit_color)
+		m.set_shader_parameter("halo_radius", halo_radius)
+
+		# 光は「速く立ち上がる」(EASE_OUT) と ハッ とした反応になる
+		glow_tween.tween_property(m, "shader_parameter/emit", hover_emit, rise_time) \
+			.set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		glow_tween.tween_property(m, "shader_parameter/effect_strength", hover_bubble, rise_time) \
+			.set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		glow_tween.tween_property(m, "shader_parameter/halo", hover_halo, rise_time * 1.5) \
+			.set_delay(delay).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+		# 閃光：いきなりピークまで上げて、そこから一気に減衰させる
+		glow_tween.tween_property(m, "shader_parameter/flash", 0.0, flash_time) \
+			.from(flash_peak).set_delay(delay).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+
+# マウスが離れた時の演出終了
+func stop_glow_effect() -> void:
+	if glow_mats.is_empty():
+		return
+	if glow_tween:
+		glow_tween.kill()
+	glow_tween = create_tween().set_parallel(true)
+
+	glow_tween.tween_property(self, "glow_speed", idle_speed, fall_time)
+
+	for i in glow_mats.size():
+		var m := glow_mats[i]
+		var delay := i * stagger * 0.5
+		for param in ["emit", "effect_strength", "halo", "flash"]:
+			glow_tween.tween_property(m, "shader_parameter/" + param, 0.0, fall_time) \
+				.set_delay(delay).set_trans(Tween.TRANS_SINE)

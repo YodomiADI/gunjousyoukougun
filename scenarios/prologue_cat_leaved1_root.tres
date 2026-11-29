@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ScenarioData" load_steps=6 format=3 uid="uid://c81orm0bkwxfd"]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://c81orm0bkwxfd"]
 
 [ext_resource type="Script" uid="uid://cl3bhx8qa8d5x" path="res://dialogue_event.gd" id="1_lrbby"]
 [ext_resource type="Script" uid="uid://nsjru0u7n42l" path="res://scenario_date.gd" id="2_21i66"]

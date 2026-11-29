@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ScenarioData" load_steps=8 format=3 uid="uid://d15igp3lvopi4"]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://d15igp3lvopi4"]
 
 [ext_resource type="Script" uid="uid://nsjru0u7n42l" path="res://scenario_date.gd" id="1_4qn67"]
 [ext_resource type="Texture2D" uid="uid://sugcybn04qn2" path="res://images/路地裏3.jpg" id="2_ewoti"]
