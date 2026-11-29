@@ -1,23 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://54e08u1p435d"]
+[gd_scene format=3 uid="uid://54e08u1p435d"]
 
 [ext_resource type="Script" uid="uid://5y8akgd7eyro" path="res://sava_load_menu.gd" id="1_x6xga"]
 
-[node name="SavaLoadMenu" type="CanvasLayer"]
+[node name="SavaLoadMenu" type="CanvasLayer" unique_id=506512268]
 script = ExtResource("1_x6xga")
 
-[node name="Slot1" type="Button" parent="."]
+[node name="Slot1" type="Button" parent="." unique_id=625816576]
 offset_right = 8.0
 offset_bottom = 8.0
 
-[node name="Slot2" type="Button" parent="."]
+[node name="Slot2" type="Button" parent="." unique_id=904025282]
 offset_right = 8.0
 offset_bottom = 8.0
 
-[node name="Slot3" type="Button" parent="."]
+[node name="Slot3" type="Button" parent="." unique_id=1894208861]
 offset_right = 8.0
 offset_bottom = 8.0
 
-[node name="BackButton" type="Button" parent="."]
+[node name="BackButton" type="Button" parent="." unique_id=1088193733]
 offset_right = 8.0
 offset_bottom = 8.0
 

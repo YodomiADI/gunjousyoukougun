@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ScenarioData" load_steps=9 format=3 uid="uid://bu14gysf8q3kh"]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://bu14gysf8q3kh"]
 
 [ext_resource type="Script" uid="uid://nsjru0u7n42l" path="res://scenario_date.gd" id="1_8p0i1"]
 [ext_resource type="Texture2D" uid="uid://d35fymwgibky0" path="res://images/階段広場.jpg" id="2_y0tl7"]

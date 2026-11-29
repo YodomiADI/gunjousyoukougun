@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ScenarioData" load_steps=7 format=3 uid="uid://ctdqxpbtublsn"]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://ctdqxpbtublsn"]
 
 [ext_resource type="Script" uid="uid://nsjru0u7n42l" path="res://scenario_date.gd" id="1_x1ure"]
 [ext_resource type="AudioStream" uid="uid://dq3ainftkexdg" path="res://BGM/huwa.wav" id="2_0ljbg"]

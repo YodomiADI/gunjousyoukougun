@@ -1,10 +1,7 @@
-[gd_scene format=3 uid="uid://weather_layer_scene"]
+[gd_scene format=3 uid="uid://ced6h443eare5"]
 
-[ext_resource type="Script" path="res://weather_particles.gd" id="1_weather"]
+[ext_resource type="Script" uid="uid://gjxvwe2ju8uc" path="res://weather_particles.gd" id="1_weather"]
 
-[node name="WeatherLayer" type="CanvasLayer"]
+[node name="WeatherLayer" type="CanvasLayer" unique_id=1340853758]
 layer = 5
 script = ExtResource("1_weather")
-initial_weather = ""
-viewport_width = 1152.0
-viewport_height = 648.0

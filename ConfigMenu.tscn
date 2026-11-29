@@ -1,19 +1,19 @@
-[gd_scene load_steps=2 format=3 uid="uid://bpk1wpk0t1md5"]
+[gd_scene format=3 uid="uid://bpk1wpk0t1md5"]
 
 [ext_resource type="Script" uid="uid://cvjisrsepsq0y" path="res://config_menu.gd" id="1_j2d3n"]
 
-[node name="ConfigMenu" type="CanvasLayer"]
+[node name="ConfigMenu" type="CanvasLayer" unique_id=84765278]
 layer = 2
 script = ExtResource("1_j2d3n")
 
-[node name="BackgroundPanel" type="Panel" parent="."]
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=363040726]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Mastername" type="Button" parent="BackgroundPanel"]
+[node name="Mastername" type="Button" parent="BackgroundPanel" unique_id=1984134542]
 layout_mode = 0
 offset_left = 355.0
 offset_top = 208.0
@@ -21,14 +21,14 @@ offset_right = 418.0
 offset_bottom = 239.0
 text = "Master"
 
-[node name="MasternamePanel" type="Button" parent="BackgroundPanel"]
+[node name="MasternamePanel" type="Button" parent="BackgroundPanel" unique_id=950875546]
 layout_mode = 0
 offset_left = 860.0
 offset_top = 210.0
 offset_right = 923.0
 offset_bottom = 241.0
 
-[node name="MasterSlider" type="HSlider" parent="BackgroundPanel"]
+[node name="MasterSlider" type="HSlider" parent="BackgroundPanel" unique_id=1220440810]
 layout_mode = 0
 offset_left = 442.0
 offset_top = 219.0
@@ -37,7 +37,7 @@ offset_bottom = 235.0
 max_value = 150.0
 value = 100.0
 
-[node name="BGMname" type="Button" parent="BackgroundPanel"]
+[node name="BGMname" type="Button" parent="BackgroundPanel" unique_id=1907886585]
 layout_mode = 0
 offset_left = 362.0
 offset_top = 264.0
@@ -45,7 +45,7 @@ offset_right = 407.0
 offset_bottom = 304.0
 text = "BGM"
 
-[node name="BGMnamePanel" type="Button" parent="BackgroundPanel"]
+[node name="BGMnamePanel" type="Button" parent="BackgroundPanel" unique_id=1580150010]
 layout_mode = 0
 offset_left = 866.0
 offset_top = 257.0
@@ -53,7 +53,7 @@ offset_right = 911.0
 offset_bottom = 297.0
 text = "BGM"
 
-[node name="BGMSlider" type="HSlider" parent="BackgroundPanel"]
+[node name="BGMSlider" type="HSlider" parent="BackgroundPanel" unique_id=1565837631]
 layout_mode = 0
 offset_left = 429.0
 offset_top = 264.0
@@ -62,7 +62,7 @@ offset_bottom = 306.0
 max_value = 150.0
 value = 100.0
 
-[node name="SEname" type="Button" parent="BackgroundPanel"]
+[node name="SEname" type="Button" parent="BackgroundPanel" unique_id=1696260814]
 layout_mode = 0
 offset_left = 360.0
 offset_top = 320.0
@@ -70,7 +70,7 @@ offset_right = 400.0
 offset_bottom = 360.0
 text = "SE"
 
-[node name="SEnamePanel" type="Button" parent="BackgroundPanel"]
+[node name="SEnamePanel" type="Button" parent="BackgroundPanel" unique_id=615393819]
 layout_mode = 0
 offset_left = 866.0
 offset_top = 313.0
@@ -78,7 +78,7 @@ offset_right = 906.0
 offset_bottom = 353.0
 text = "SE"
 
-[node name="SESlider" type="HSlider" parent="BackgroundPanel"]
+[node name="SESlider" type="HSlider" parent="BackgroundPanel" unique_id=837750710]
 layout_mode = 0
 offset_left = 433.0
 offset_top = 328.0
@@ -87,7 +87,7 @@ offset_bottom = 344.0
 max_value = 150.0
 value = 100.0
 
-[node name="CloseButton" type="Button" parent="BackgroundPanel"]
+[node name="CloseButton" type="Button" parent="BackgroundPanel" unique_id=2025207057]
 layout_mode = 0
 offset_left = 362.0
 offset_top = 381.0

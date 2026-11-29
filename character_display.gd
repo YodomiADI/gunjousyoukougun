@@ -7,7 +7,8 @@ extends Node2D
 @export var base_scale: float = 1.0
 
 @onready var sprite = $Sprite2D # 名前に注意！Sprite2D か Sprite か
-@onready var timer_label = $TimerLabel
+@onready var timer_label = $TimerViewport/TimerLabel
+@onready var timer_display = $TimerDisplay
 
 # 【キャラ用】マウスが乗ったことを検知してタイマーを出すための判定
 @onready var char_area = $CharacterArea
@@ -30,6 +31,7 @@ var current_timer_offset_y: float = 0.0
 
 func _ready():
 	timer_label.hide() # 最初は隠しておく
+	timer_display.hide()
 	if timer_proxy:
 		# プロキシの入力イベント（クリックなど）を監視する
 		timer_proxy.input_event.connect(_on_timer_proxy_input_event)
@@ -73,7 +75,7 @@ func display(display_name: String, texture: Texture2D, char_id: String = "", off
 		char_collision.position.y = -extra_height / 2.0
 		
 		# 死期ラベルの位置調整
-		timer_label.position.y = -(tex_size.y / 2.0) + offset_y
+		timer_display.position.y = -(tex_size.y / 2.0) + offset_y
 
 		# --- 影武者（Proxy）への内部判定コピー処理 ---
 		if char_proxy:
@@ -99,7 +101,7 @@ func display(display_name: String, texture: Texture2D, char_id: String = "", off
 		if timer_proxy:
 			# 1. 位置の同期
 			# TimerLabel はキャラの頭上に移動しているので、その位置をスケール倍して適用
-			timer_proxy.position = timer_label.position * final_scale
+			timer_proxy.position = timer_display.position * final_scale
 			
 			# 2. サイズの同期（当たり判定のリソース重複回避も含む）
 			# TimerLabelの中にある本来の判定を取得
@@ -150,6 +152,7 @@ func update_timer():
 		timer_label.target_char_id = current_char_id
 	else:
 		timer_label.hide()
+		timer_display.hide()
 		
 # --- マウス制御 ---
 # キャラ用プロキシにマウスが乗った時
@@ -157,6 +160,7 @@ func _on_mouse_entered():
 	if not is_visible_in_tree(): return
 	if current_char_id != "":
 		timer_label.show()
+		timer_display.show()
 		# 文字列IDをそのまま渡して発見フラグを立てる
 		Global.discover_death_time(current_char_id)
 		
@@ -169,11 +173,13 @@ func _on_mouse_exited():
 		# 文字列IDをそのまま渡して手記に記録
 		Global.record_observed_time(current_char_id)
 	timer_label.hide()
+	timer_display.hide()
 
 # タイマーの表示更新
 func update_timer_display():
 	if current_char_id == "":
 		timer_label.hide()
+		timer_display.hide()
 		return
 		
 # --- 演出用（既存のまま） ---
@@ -202,7 +208,7 @@ func _process(_delta):
 		# 1. 位置の同期
 		# timer_label.gd 側で勝手にマウスから逃げたり戻ったりしているので、
 		# その結果（global_position）をそのまま Proxy に写す
-		timer_proxy.global_position = timer_label.global_position
+		timer_proxy.global_position = timer_display.global_position
 
 		# 2. 当たり判定（サイズとズレ）の同期
 		var t_col = timer_label.get_node_or_null("CanvasGroup/TimerArea/TimerCollision")

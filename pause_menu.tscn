@@ -1,67 +1,67 @@
-[gd_scene load_steps=4 format=3 uid="uid://ogtf4xhup2vi"]
+[gd_scene format=3 uid="uid://ogtf4xhup2vi"]
 
 [ext_resource type="Script" uid="uid://470x4heo6qy4" path="res://pause_menu.gd" id="1_hdmo1"]
 [ext_resource type="PackedScene" uid="uid://bpk1wpk0t1md5" path="res://ConfigMenu.tscn" id="2_nwcfo"]
 [ext_resource type="PackedScene" uid="uid://ckgi68x4rm0cg" path="res://DeathMemoUI.tscn" id="3_05uyy"]
 
-[node name="PauseMenu" type="CanvasLayer"]
+[node name="PauseMenu" type="CanvasLayer" unique_id=1389249173]
 process_mode = 3
 script = ExtResource("1_hdmo1")
 
-[node name="Control" type="Control" parent="."]
+[node name="Control" type="Control" parent="." unique_id=140536612]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Panel" type="Panel" parent="Control"]
+[node name="Panel" type="Panel" parent="Control" unique_id=1429997694]
 layout_mode = 0
 offset_right = 1148.0
 offset_bottom = 660.0
 mouse_filter = 2
 
-[node name="ConfigMenu" parent="Control/Panel" instance=ExtResource("2_nwcfo")]
+[node name="ConfigMenu" parent="Control/Panel" unique_id=1292839472 instance=ExtResource("2_nwcfo")]
 
-[node name="ColorRect" type="ColorRect" parent="Control/Panel"]
+[node name="ColorRect" type="ColorRect" parent="Control/Panel" unique_id=1185618692]
 layout_mode = 0
 offset_right = 1168.0
 offset_bottom = 667.0
 color = Color(0, 0, 0, 0.24705882)
 
-[node name="MainButtons" type="VBoxContainer" parent="Control/Panel"]
+[node name="MainButtons" type="VBoxContainer" parent="Control/Panel" unique_id=1781965135]
 layout_mode = 0
 offset_left = 169.0
 offset_top = 288.0
 offset_right = 948.0
 offset_bottom = 416.0
 
-[node name="PAUSE" type="Label" parent="Control/Panel/MainButtons"]
+[node name="PAUSE" type="Label" parent="Control/Panel/MainButtons" unique_id=74551057]
 layout_mode = 2
 text = "PAUSE"
 horizontal_alignment = 1
 
-[node name="go_back_game_Button" type="Button" parent="Control/Panel/MainButtons"]
+[node name="go_back_game_Button" type="Button" parent="Control/Panel/MainButtons" unique_id=706741416]
 layout_mode = 2
 text = "ゲームに戻る"
 
-[node name="ToSaveMenuButton" type="Button" parent="Control/Panel/MainButtons"]
+[node name="ToSaveMenuButton" type="Button" parent="Control/Panel/MainButtons" unique_id=761690591]
 layout_mode = 2
 text = "セーブする"
 
-[node name="DeathMemoButton" type="Button" parent="Control/Panel/MainButtons"]
+[node name="DeathMemoButton" type="Button" parent="Control/Panel/MainButtons" unique_id=1241995355]
 layout_mode = 2
 text = "DeathMemo"
 
-[node name="ConfigButton" type="Button" parent="Control/Panel/MainButtons"]
+[node name="ConfigButton" type="Button" parent="Control/Panel/MainButtons" unique_id=1391683188]
 layout_mode = 2
 text = "Config(音量調節)"
 
-[node name="go_to_title_Button" type="Button" parent="Control/Panel/MainButtons"]
+[node name="go_to_title_Button" type="Button" parent="Control/Panel/MainButtons" unique_id=1284181889]
 layout_mode = 2
 text = "タイトルへ"
 
-[node name="SaveSlotsMenu" type="VBoxContainer" parent="Control/Panel"]
+[node name="SaveSlotsMenu" type="VBoxContainer" parent="Control/Panel" unique_id=1331344882]
 visible = false
 layout_mode = 0
 offset_left = 336.0
@@ -69,34 +69,34 @@ offset_top = 277.0
 offset_right = 788.0
 offset_bottom = 469.0
 
-[node name="Label" type="Label" parent="Control/Panel/SaveSlotsMenu"]
+[node name="Label" type="Label" parent="Control/Panel/SaveSlotsMenu" unique_id=82581481]
 layout_mode = 2
 text = "セーブするスロットを選んでください"
 
-[node name="Slot1_Button" type="Button" parent="Control/Panel/SaveSlotsMenu"]
+[node name="Slot1_Button" type="Button" parent="Control/Panel/SaveSlotsMenu" unique_id=1036590981]
 layout_mode = 2
 
-[node name="Slot2_Button" type="Button" parent="Control/Panel/SaveSlotsMenu"]
+[node name="Slot2_Button" type="Button" parent="Control/Panel/SaveSlotsMenu" unique_id=427081511]
 layout_mode = 2
 
-[node name="Slot3_Button" type="Button" parent="Control/Panel/SaveSlotsMenu"]
+[node name="Slot3_Button" type="Button" parent="Control/Panel/SaveSlotsMenu" unique_id=1400604958]
 layout_mode = 2
 
-[node name="BackButton" type="Button" parent="Control/Panel/SaveSlotsMenu"]
+[node name="BackButton" type="Button" parent="Control/Panel/SaveSlotsMenu" unique_id=642677826]
 layout_mode = 2
 text = "戻る"
 
-[node name="DeathTimerLabel" type="Label" parent="Control/Panel"]
+[node name="DeathTimerLabel" type="Label" parent="Control/Panel" unique_id=540769175]
 layout_mode = 0
 offset_left = 374.0
 offset_top = 204.0
 offset_right = 752.0
 offset_bottom = 258.0
 
-[node name="DeathMemoUi" parent="Control/Panel" instance=ExtResource("3_05uyy")]
+[node name="DeathMemoUi" parent="Control/Panel" unique_id=563985416 instance=ExtResource("3_05uyy")]
 layout_mode = 1
 
-[node name="SEPlayer" type="AudioStreamPlayer" parent="."]
+[node name="SEPlayer" type="AudioStreamPlayer" parent="." unique_id=443652005]
 bus = &"SE"
 
 [connection signal="pressed" from="Control/Panel/MainButtons/go_back_game_Button" to="." method="_on_go_back_game_button_pressed"]

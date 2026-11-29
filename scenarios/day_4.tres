@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ScenarioData" load_steps=8 format=3 uid="uid://bk2ah5t00ips0"]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://bk2ah5t00ips0"]
 
 [ext_resource type="Script" uid="uid://nsjru0u7n42l" path="res://scenario_date.gd" id="1_scv6l"]
 [ext_resource type="Texture2D" uid="uid://cvm3lgmckc30p" path="res://images/カフェ.jpg" id="2_liwxa"]

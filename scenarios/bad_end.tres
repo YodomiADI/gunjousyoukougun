@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="ScenarioData" load_steps=5 format=3 uid="uid://bo682m04e0q0f"]
+[gd_resource type="Resource" script_class="ScenarioData" format=3 uid="uid://bo682m04e0q0f"]
 
 [ext_resource type="Script" uid="uid://nsjru0u7n42l" path="res://scenario_date.gd" id="1_tehjq"]
 [ext_resource type="Texture2D" uid="uid://by2c2hvnkcu11" path="res://images/MAP.jpg" id="2_ltm07"]

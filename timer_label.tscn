@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://dts2gsvosws6m"]
+
+[ext_resource type="Script" uid="uid://cjbfskvo6ecoh" path="res://timer_label.gd" id="1_3mf8y"]
+[ext_resource type="Texture2D" uid="uid://cw3l7yfokfb0r" path="res://timer_font/0.png" id="2_jwuql"]
+[ext_resource type="Texture2D" uid="uid://synttlx368k0" path="res://timer_font/1.png" id="3_1pl4e"]
+[ext_resource type="Texture2D" uid="uid://2c8vedu3ig3h" path="res://timer_font/2.png" id="4_qcisd"]
+[ext_resource type="Texture2D" uid="uid://cfcnlyupj0kij" path="res://timer_font/3.png" id="5_p1rtv"]
+[ext_resource type="Texture2D" uid="uid://rhg4qcp6x8nk" path="res://timer_font/4.png" id="6_7d7v4"]
+[ext_resource type="Texture2D" uid="uid://c2axi04p0qbyi" path="res://timer_font/5.png" id="7_8h7gw"]
+[ext_resource type="Texture2D" uid="uid://c5p8tun6f3ruo" path="res://timer_font/6.png" id="8_rssaa"]
+[ext_resource type="Texture2D" uid="uid://dklrsfbkplfni" path="res://timer_font/7.png" id="9_t61er"]
+[ext_resource type="Texture2D" uid="uid://chrlf6yg8ogv4" path="res://timer_font/8.png" id="10_b12ak"]
+[ext_resource type="Texture2D" uid="uid://ck7e35nyd4oal" path="res://timer_font/9.png" id="11_vn6p2"]
+[ext_resource type="Texture2D" uid="uid://cpagoywa08yvb" path="res://timer_font/red-0.png" id="12_twjn2"]
+[ext_resource type="Texture2D" uid="uid://cf1hs21q6f06m" path="res://timer_font/red-1.png" id="13_adp2o"]
+[ext_resource type="Texture2D" uid="uid://ct42orqr4jfct" path="res://timer_font/red-2.png" id="14_ms04f"]
+[ext_resource type="Texture2D" uid="uid://cr3c7m7j2via5" path="res://timer_font/red-3.png" id="15_v7n4a"]
+[ext_resource type="Texture2D" uid="uid://b8qkgrggq2drk" path="res://timer_font/red-4.png" id="16_d1v2b"]
+[ext_resource type="Texture2D" uid="uid://kp6p7ebtqgnm" path="res://timer_font/red-5.png" id="17_w6dtx"]
+[ext_resource type="Texture2D" uid="uid://bbv7nn4knwbrp" path="res://timer_font/red-6.png" id="18_j7ixb"]
+[ext_resource type="Texture2D" uid="uid://b0mhvikn6ty2g" path="res://timer_font/red-7.png" id="19_mudie"]
+[ext_resource type="Texture2D" uid="uid://bd6c0hf74d7un" path="res://timer_font/red-8.png" id="20_x15rn"]
+[ext_resource type="Texture2D" uid="uid://b7jnijd5w2j3o" path="res://timer_font/red-9.png" id="21_3toed"]
+[ext_resource type="Texture2D" uid="uid://6agqtqs8s27c" path="res://timer_font/colon.png" id="22_5ndwb"]
+[ext_resource type="Texture2D" uid="uid://dgs7wxyq1vur0" path="res://timer_font/red-colon.png" id="23_lfo54"]
+[ext_resource type="Shader" uid="uid://cm6rxaelcbkk1" path="res://timer_glow.gdshader" id="24_f6x5v"]
+[ext_resource type="Texture2D" uid="uid://dd6ud22tvgls3" path="res://images/泡2.png" id="25_oid4k"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xttx8"]
+shader = ExtResource("24_f6x5v")
+shader_parameter/noise_texture = ExtResource("25_oid4k")
+shader_parameter/effect_strength = 2.0
+shader_parameter/phase = 0.0
+shader_parameter/bubble_contrast = 1.0
+shader_parameter/glow_color = Color(0, 0.16414079, 0.25652173, 1)
+shader_parameter/emit_color = Color(0.14049232, 0.33641103, 0.3833759, 1)
+shader_parameter/emit = 0.0
+shader_parameter/flash = 0.0
+shader_parameter/halo = 0.0
+shader_parameter/halo_radius = 40.0
+shader_parameter/pulse_speed = 7.0
+shader_parameter/pulse_amount = 0.25
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_udruc"]
+size = Vector2(1805.0797, 412.24896)
+
+[node name="TimerLabel" type="Node2D" unique_id=444412645]
+script = ExtResource("1_3mf8y")
+tex_digits_white = Array[Texture2D]([ExtResource("2_jwuql"), ExtResource("3_1pl4e"), ExtResource("4_qcisd"), ExtResource("5_p1rtv"), ExtResource("6_7d7v4"), ExtResource("7_8h7gw"), ExtResource("8_rssaa"), ExtResource("9_t61er"), ExtResource("10_b12ak"), ExtResource("11_vn6p2")])
+tex_digits_red = Array[Texture2D]([ExtResource("12_twjn2"), ExtResource("13_adp2o"), ExtResource("14_ms04f"), ExtResource("15_v7n4a"), ExtResource("16_d1v2b"), ExtResource("17_w6dtx"), ExtResource("18_j7ixb"), ExtResource("19_mudie"), ExtResource("20_x15rn"), ExtResource("21_3toed")])
+tex_colon_white = ExtResource("22_5ndwb")
+tex_colon_red = ExtResource("23_lfo54")
+
+[node name="CanvasGroup" type="Node2D" parent="." unique_id=2014509673]
+texture_filter = 2
+
+[node name="Year10" type="Sprite2D" parent="CanvasGroup" unique_id=620490429]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-1280, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Year1" type="Sprite2D" parent="CanvasGroup" unique_id=1108362293]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-1120, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Colon1" type="Sprite2D" parent="CanvasGroup" unique_id=1939291284]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-960, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Month10" type="Sprite2D" parent="CanvasGroup" unique_id=1143764798]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-800.00006, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Month1" type="Sprite2D" parent="CanvasGroup" unique_id=258454766]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-640.00006, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Colon2" type="Sprite2D" parent="CanvasGroup" unique_id=1949775751]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-480, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Day10" type="Sprite2D" parent="CanvasGroup" unique_id=554815547]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-320.00012, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Day1" type="Sprite2D" parent="CanvasGroup" unique_id=29989763]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-160.00012, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Colon3" type="Sprite2D" parent="CanvasGroup" unique_id=988253727]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(-0.00024414063, 5)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Hour10" type="Sprite2D" parent="CanvasGroup" unique_id=1553879258]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(159.99976, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Hour1" type="Sprite2D" parent="CanvasGroup" unique_id=147344656]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(319.99976, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Colon4" type="Sprite2D" parent="CanvasGroup" unique_id=221513425]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(479.99976, 2.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Min10" type="Sprite2D" parent="CanvasGroup" unique_id=659463116]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(639.9995, 1.0000019)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Min1" type="Sprite2D" parent="CanvasGroup" unique_id=1495166384]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(799.99976, 2.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Colon5" type="Sprite2D" parent="CanvasGroup" unique_id=43331938]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(959.9995, 0)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Sec10" type="Sprite2D" parent="CanvasGroup" unique_id=2526996]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(1119.9995, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="Sec1" type="Sprite2D" parent="CanvasGroup" unique_id=2005111672]
+material = SubResource("ShaderMaterial_xttx8")
+position = Vector2(1279.9995, 4.000002)
+scale = Vector2(0.24999996, 0.24999996)
+
+[node name="TimerArea" type="Area2D" parent="CanvasGroup" unique_id=26372300]
+rotation = -3.1415925
+
+[node name="TimerCollision" type="CollisionShape2D" parent="CanvasGroup/TimerArea" unique_id=1475409164]
+scale = Vector2(0.9999997, 0.99999994)
+shape = SubResource("RectangleShape2D_udruc")
+
+[connection signal="mouse_entered" from="CanvasGroup/TimerArea" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasGroup/TimerArea" to="." method="_on_area_2d_mouse_exited"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://cllpcuaeq424j"]
+[gd_scene format=3 uid="uid://cllpcuaeq424j"]
 
 [ext_resource type="Script" uid="uid://b7scfg1k3ox20" path="res://main_game.gd" id="1_1oj5k"]
 [ext_resource type="Script" uid="uid://cspbt4kiho02r" path="res://GameDirector.gd" id="2_4srsv"]
@@ -85,7 +85,7 @@ shader_parameter/max_distortion = 0.08
 shader_parameter/water_color = Color(0, 0.82692844, 1.0962195, 1)
 shader_parameter/emission_strength = 2.0
 
-[node name="MainGame" type="Control"]
+[node name="MainGame" type="Control" unique_id=1171428973]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1150.0
@@ -93,10 +93,10 @@ offset_bottom = 651.0
 mouse_filter = 2
 script = ExtResource("1_1oj5k")
 
-[node name="GameDirector" type="Node2D" parent="."]
+[node name="GameDirector" type="Node2D" parent="." unique_id=1259791079]
 script = ExtResource("2_4srsv")
 
-[node name="BackgroundControl" type="Control" parent="."]
+[node name="BackgroundControl" type="Control" parent="." unique_id=1574904190]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -105,10 +105,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CanvasLayer" type="CanvasLayer" parent="BackgroundControl"]
+[node name="CanvasLayer" type="CanvasLayer" parent="BackgroundControl" unique_id=1335808328]
 layer = 0
 
-[node name="Background" type="TextureRect" parent="BackgroundControl/CanvasLayer"]
+[node name="Background" type="TextureRect" parent="BackgroundControl/CanvasLayer" unique_id=222833006]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -119,9 +119,9 @@ texture = ExtResource("3_02kkc")
 expand_mode = 1
 stretch_mode = 6
 
-[node name="SubViewLayer" type="CanvasLayer" parent="BackgroundControl"]
+[node name="SubViewLayer" type="CanvasLayer" parent="BackgroundControl" unique_id=1105371288]
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="BackgroundControl/SubViewLayer"]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="BackgroundControl/SubViewLayer" unique_id=2058940487]
 material = SubResource("ShaderMaterial_krmtw")
 anchors_preset = 15
 anchor_right = 1.0
@@ -135,16 +135,16 @@ grow_vertical = 2
 mouse_filter = 2
 stretch = true
 
-[node name="SubViewport" type="SubViewport" parent="BackgroundControl/SubViewLayer/SubViewportContainer"]
+[node name="SubViewport" type="SubViewport" parent="BackgroundControl/SubViewLayer/SubViewportContainer" unique_id=1583510563]
 handle_input_locally = false
 physics_object_picking = true
 size = Vector2i(1141, 638)
 render_target_update_mode = 4
 
-[node name="WeatherLayer" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport" instance=ExtResource("10_borgi")]
+[node name="WeatherLayer" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport" unique_id=1214866974 instance=ExtResource("10_borgi")]
 unique_name_in_owner = true
 
-[node name="Foreground" type="TextureRect" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport"]
+[node name="Foreground" type="TextureRect" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport" unique_id=1060343813]
 unique_name_in_owner = true
 clip_contents = true
 anchors_preset = 15
@@ -156,72 +156,72 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 6
 
-[node name="CanvasLayer" type="CanvasLayer" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport"]
+[node name="CanvasLayer" type="CanvasLayer" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport" unique_id=1935023172]
 layer = 5
 
-[node name="ColorRect" type="ColorRect" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CanvasLayer"]
+[node name="ColorRect" type="ColorRect" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CanvasLayer" unique_id=1222985372]
 material = SubResource("ShaderMaterial_qpaub")
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("10_an1vu")
 
-[node name="CharacterContainer" type="Node2D" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport"]
+[node name="CharacterContainer" type="Node2D" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport" unique_id=1003625586]
 unique_name_in_owner = true
 position = Vector2(566, 368)
 script = ExtResource("2_l5ukw")
 
-[node name="RightSlot" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CharacterContainer" node_paths=PackedStringArray("char_proxy", "timer_proxy") instance=ExtResource("2_6bm6p")]
+[node name="RightSlot" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CharacterContainer" unique_id=1487878857 node_paths=PackedStringArray("char_proxy", "timer_proxy") instance=ExtResource("2_6bm6p")]
 position = Vector2(255, 167)
 char_proxy = NodePath("../../../../../../CollisionLayer/RightCharProxy")
 timer_proxy = NodePath("../../../../../../CollisionLayer/RightTimerProxy")
 
-[node name="CenterSlot" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CharacterContainer" node_paths=PackedStringArray("char_proxy", "timer_proxy") instance=ExtResource("2_6bm6p")]
+[node name="CenterSlot" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CharacterContainer" unique_id=1213461013 node_paths=PackedStringArray("char_proxy", "timer_proxy") instance=ExtResource("2_6bm6p")]
 position = Vector2(1, 168)
 char_proxy = NodePath("../../../../../../CollisionLayer/CenterCharProxy")
 timer_proxy = NodePath("../../../../../../CollisionLayer/CenterTimerProxy")
 
-[node name="LeftSlot" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CharacterContainer" node_paths=PackedStringArray("char_proxy", "timer_proxy") instance=ExtResource("2_6bm6p")]
+[node name="LeftSlot" parent="BackgroundControl/SubViewLayer/SubViewportContainer/SubViewport/CharacterContainer" unique_id=870651165 node_paths=PackedStringArray("char_proxy", "timer_proxy") instance=ExtResource("2_6bm6p")]
 position = Vector2(-255, 163)
 char_proxy = NodePath("../../../../../../CollisionLayer/LeftCharProxy")
 timer_proxy = NodePath("../../../../../../CollisionLayer/LeftTimerProxy")
 
-[node name="CollisionLayer" type="Node2D" parent="."]
+[node name="CollisionLayer" type="Node2D" parent="." unique_id=617882896]
 
-[node name="LeftCharProxy" type="Area2D" parent="CollisionLayer"]
+[node name="LeftCharProxy" type="Area2D" parent="CollisionLayer" unique_id=788337932]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/LeftCharProxy"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/LeftCharProxy" unique_id=1614083102]
 shape = SubResource("RectangleShape2D_krmtw")
 
-[node name="LeftTimerProxy" type="Area2D" parent="CollisionLayer"]
+[node name="LeftTimerProxy" type="Area2D" parent="CollisionLayer" unique_id=2073773061]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/LeftTimerProxy"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/LeftTimerProxy" unique_id=972670184]
 shape = SubResource("RectangleShape2D_krmtw")
 
-[node name="RightCharProxy" type="Area2D" parent="CollisionLayer"]
+[node name="RightCharProxy" type="Area2D" parent="CollisionLayer" unique_id=1029623268]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/RightCharProxy"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/RightCharProxy" unique_id=314315989]
 shape = SubResource("RectangleShape2D_krmtw")
 
-[node name="RightTimerProxy" type="Area2D" parent="CollisionLayer"]
+[node name="RightTimerProxy" type="Area2D" parent="CollisionLayer" unique_id=573521692]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/RightTimerProxy"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/RightTimerProxy" unique_id=1103449135]
 shape = SubResource("RectangleShape2D_krmtw")
 
-[node name="CenterCharProxy" type="Area2D" parent="CollisionLayer"]
+[node name="CenterCharProxy" type="Area2D" parent="CollisionLayer" unique_id=1661897727]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/CenterCharProxy"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/CenterCharProxy" unique_id=1151809482]
 shape = SubResource("RectangleShape2D_krmtw")
 
-[node name="CenterTimerProxy" type="Area2D" parent="CollisionLayer"]
+[node name="CenterTimerProxy" type="Area2D" parent="CollisionLayer" unique_id=92433991]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/CenterTimerProxy"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionLayer/CenterTimerProxy" unique_id=1466569597]
 shape = SubResource("RectangleShape2D_krmtw")
 
-[node name="MessageLayer" type="CanvasLayer" parent="."]
+[node name="MessageLayer" type="CanvasLayer" parent="." unique_id=1317794230]
 layer = 9
 
-[node name="Panel" type="Panel" parent="MessageLayer"]
+[node name="Panel" type="Panel" parent="MessageLayer" unique_id=997248260]
 unique_name_in_owner = true
 offset_left = 21.0
 offset_top = 458.0
@@ -230,7 +230,7 @@ offset_bottom = 629.0
 mouse_filter = 2
 script = ExtResource("4_4srsv")
 
-[node name="NameBox" type="NinePatchRect" parent="MessageLayer/Panel"]
+[node name="NameBox" type="NinePatchRect" parent="MessageLayer/Panel" unique_id=833810680]
 unique_name_in_owner = true
 self_modulate = Color(1, 1, 1, 0.49803922)
 show_behind_parent = true
@@ -240,7 +240,7 @@ offset_right = 134.0
 offset_bottom = 2.0
 texture = ExtResource("2_ykeeq")
 
-[node name="NameLabel" type="Label" parent="MessageLayer/Panel/NameBox"]
+[node name="NameLabel" type="Label" parent="MessageLayer/Panel/NameBox" unique_id=88870779]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -258,7 +258,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 
-[node name="Label" type="RichTextLabel" parent="MessageLayer/Panel"]
+[node name="Label" type="RichTextLabel" parent="MessageLayer/Panel" unique_id=565330376]
 unique_name_in_owner = true
 layout_mode = 0
 offset_right = 1112.0
@@ -268,7 +268,7 @@ theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
 
-[node name="NextIcon" type="Label" parent="MessageLayer/Panel"]
+[node name="NextIcon" type="Label" parent="MessageLayer/Panel" unique_id=1183212251]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 21.0
@@ -281,10 +281,10 @@ text = "▼"
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="TransitionLayer" type="CanvasLayer" parent="."]
+[node name="TransitionLayer" type="CanvasLayer" parent="." unique_id=657328915]
 layer = 11
 
-[node name="FadeOverLay" type="ColorRect" parent="TransitionLayer"]
+[node name="FadeOverLay" type="ColorRect" parent="TransitionLayer" unique_id=135405179]
 visible = false
 material = SubResource("ShaderMaterial_euc45")
 anchors_preset = 15
@@ -296,46 +296,46 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 metadata/_edit_group_ = true
 
-[node name="PauseMenu" parent="." instance=ExtResource("2_yx7mw")]
+[node name="PauseMenu" parent="." unique_id=886673391 instance=ExtResource("2_yx7mw")]
 layer = 10
 visible = false
 
-[node name="BGMPlayer" type="AudioStreamPlayer" parent="."]
+[node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=1013156278]
 bus = &"BGM"
 
-[node name="SEPlayer" type="AudioStreamPlayer" parent="."]
+[node name="SEPlayer" type="AudioStreamPlayer" parent="." unique_id=1197613391]
 bus = &"SE"
 
-[node name="SystemButtonsLayer" type="CanvasLayer" parent="."]
+[node name="SystemButtonsLayer" type="CanvasLayer" parent="." unique_id=1206034547]
 layer = 9
 
-[node name="SystemButtons" type="HBoxContainer" parent="SystemButtonsLayer"]
+[node name="SystemButtons" type="HBoxContainer" parent="SystemButtonsLayer" unique_id=532846611]
 offset_left = 960.0
 offset_top = 5.0
 offset_right = 1147.0
 offset_bottom = 58.0
 mouse_filter = 0
 
-[node name="AutoButton" type="Button" parent="SystemButtonsLayer/SystemButtons"]
+[node name="AutoButton" type="Button" parent="SystemButtonsLayer/SystemButtons" unique_id=1071407363]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Auto"
 
-[node name="SkipButton" type="Button" parent="SystemButtonsLayer/SystemButtons"]
+[node name="SkipButton" type="Button" parent="SystemButtonsLayer/SystemButtons" unique_id=324128729]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Skip"
 
-[node name="BacklogButton" type="Button" parent="SystemButtonsLayer/SystemButtons"]
+[node name="BacklogButton" type="Button" parent="SystemButtonsLayer/SystemButtons" unique_id=1703508957]
 layout_mode = 2
 text = "Log"
 
-[node name="MenuButton" type="Button" parent="SystemButtonsLayer/SystemButtons"]
+[node name="MenuButton" type="Button" parent="SystemButtonsLayer/SystemButtons" unique_id=973168995]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Menu"
 
-[node name="KokoroneTimerLabel" type="Label" parent="."]
+[node name="KokoroneTimerLabel" type="Label" parent="." unique_id=1817265309]
 visible = false
 material = SubResource("ShaderMaterial_l5ukw")
 layout_mode = 0
@@ -348,10 +348,10 @@ theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1738768006]
 layer = 6
 
-[node name="ChoiceContainer" type="VBoxContainer" parent="CanvasLayer"]
+[node name="ChoiceContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=794167512]
 unique_name_in_owner = true
 visible = false
 offset_left = 507.0
@@ -361,18 +361,18 @@ offset_bottom = 362.0
 mouse_filter = 2
 alignment = 1
 
-[node name="BacklogCanvas" type="CanvasLayer" parent="."]
+[node name="BacklogCanvas" type="CanvasLayer" parent="." unique_id=1829594021]
 layer = 10
 visible = false
 
-[node name="Panel" type="Panel" parent="BacklogCanvas"]
+[node name="Panel" type="Panel" parent="BacklogCanvas" unique_id=1321900606]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ScrollContainer" type="ScrollContainer" parent="BacklogCanvas/Panel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="BacklogCanvas/Panel" unique_id=1499324027]
 layout_mode = 0
 offset_left = 43.0
 offset_top = 65.0
@@ -381,13 +381,13 @@ offset_bottom = 605.0
 mouse_filter = 0
 horizontal_scroll_mode = 0
 
-[node name="LogList" type="VBoxContainer" parent="BacklogCanvas/Panel/ScrollContainer"]
-clip_contents = true
+[node name="LogList" type="VBoxContainer" parent="BacklogCanvas/Panel/ScrollContainer" unique_id=1565883736]
 custom_minimum_size = Vector2(1050, 550)
+clip_contents = true
 layout_mode = 2
 mouse_filter = 0
 
-[node name="LogCloseButton" type="Button" parent="BacklogCanvas/Panel"]
+[node name="LogCloseButton" type="Button" parent="BacklogCanvas/Panel" unique_id=866241967]
 layout_mode = 0
 offset_left = 1007.0
 offset_top = 23.0
